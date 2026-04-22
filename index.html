@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mowang — Remember Every Meaningful Moment</title>
+<meta name="description" content="Track gifts, occasions, and relationships. Never forget what matters most to the people you care about.">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: #fdf8f4; color: #1c1009; line-height: 1.6; }
+.nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 48px; background: rgba(253,248,244,0.92); backdrop-filter: blur(20px); border-bottom: 1px solid #f0e8e0; position: sticky; top: 0; z-index: 100; }
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-logo-icon { width: 36px; height: 36px; border-radius: 9px; background: linear-gradient(135deg, #c9614a, #e8845a); display: flex; align-items: center; justify-content: center; color: white; font-size: 16px; font-weight: 700; }
+.nav-logo-text { font-size: 18px; font-weight: 700; color: #1c1009; }
+.nav-links { display: flex; gap: 28px; }
+.nav-link { font-size: 14px; color: #6a5a52; text-decoration: none; }
+.nav-link:hover { color: #c9614a; }
+.hero { text-align: center; padding: 88px 24px 64px; max-width: 640px; margin: 0 auto; }
+.hero-badge { display: inline-block; background: #fdf0ea; color: #c9614a; font-size: 12px; font-weight: 600; padding: 5px 16px; border-radius: 20px; margin-bottom: 24px; }
+.hero h1 { font-size: 52px; font-weight: 700; color: #1c1009; line-height: 1.12; letter-spacing: -1.5px; margin-bottom: 18px; }
+.hero h1 span { color: #c9614a; }
+.hero p { font-size: 18px; color: #6a5a52; line-height: 1.65; margin-bottom: 36px; }
+.hero-btn { display: inline-flex; align-items: center; gap: 12px; background: #1c1009; color: white; font-size: 15px; font-weight: 600; padding: 15px 30px; border-radius: 16px; text-decoration: none; box-shadow: 0 4px 20px rgba(0,0,0,0.2); margin-bottom: 12px; }
+.hero-coming { font-size: 13px; color: #b09a8a; }
+.hero-mockup { margin: 56px auto 0; max-width: 340px; background: linear-gradient(145deg, #fdf0ea, #f5e4d8); border-radius: 28px; padding: 36px 28px 28px; box-shadow: 0 24px 64px rgba(201,97,74,0.15); }
+.phone-frame { background: #1a0e0a; border-radius: 32px; padding: 8px; max-width: 200px; margin: 0 auto; }
+.phone-screen { background: #fdf8f4; border-radius: 26px; overflow: hidden; padding: 0 0 12px; }
+.phone-notch { width: 70px; height: 18px; background: #1a0e0a; border-radius: 0 0 10px 10px; margin: 0 auto 10px; }
+.phone-content { padding: 0 10px; }
+.phone-title { font-size: 18px; font-weight: 700; color: #1c1009; margin-bottom: 8px; }
+.phone-card { background: white; border-radius: 10px; padding: 9px 11px; margin-bottom: 6px; border-left: 3px solid #4caf7d; }
+.phone-card-name { font-size: 9px; font-weight: 600; color: #1c1009; }
+.phone-card-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+.phone-card-date { font-size: 8px; color: #b09a8a; }
+.phone-card-days { font-size: 15px; font-weight: 700; color: #4caf7d; }
+.features { padding: 80px 24px; max-width: 960px; margin: 0 auto; }
+.section-label { font-size: 12px; font-weight: 600; color: #c9614a; letter-spacing: 1px; text-transform: uppercase; text-align: center; margin-bottom: 12px; }
+.features h2 { font-size: 36px; font-weight: 700; text-align: center; margin-bottom: 10px; }
+.features-sub { text-align: center; color: #6a5a52; font-size: 17px; margin-bottom: 48px; }
+.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.feature-card { background: white; border-radius: 18px; padding: 28px 24px; border: 0.5px solid #f0e8e0; }
+.feature-icon { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 14px; }
+.feature-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+.feature-card p { font-size: 14px; color: #6a5a52; line-height: 1.6; }
+.cta-section { padding: 0 24px 80px; max-width: 960px; margin: 0 auto; }
+.cta-box { text-align: center; padding: 64px 24px; background: linear-gradient(135deg, #c9614a, #e8845a); border-radius: 28px; }
+.cta-box h2 { font-size: 32px; font-weight: 700; color: white; margin-bottom: 10px; }
+.cta-box p { color: rgba(255,255,255,0.82); font-size: 17px; margin-bottom: 28px; }
+.cta-btn { display: inline-flex; align-items: center; gap: 10px; background: white; color: #c9614a; font-size: 15px; font-weight: 700; padding: 14px 28px; border-radius: 14px; text-decoration: none; }
+.footer { border-top: 1px solid #f0e8e0; padding: 32px 24px; text-align: center; }
+.footer-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 12px; }
+.footer-link { font-size: 14px; color: #b09a8a; text-decoration: none; }
+.footer-link:hover { color: #c9614a; }
+.footer-copy { font-size: 13px; color: #c0b0a8; }
+@media (max-width: 768px) { .nav { padding: 16px 20px; } .hero h1 { font-size: 36px; } .features-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .features-grid { grid-template-columns: 1fr; } .hero h1 { font-size: 30px; } }
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a class="nav-logo" href="index.html">
+    <div class="nav-logo-icon">莫</div>
+    <div class="nav-logo-text">Mowang</div>
+  </a>
+  <div class="nav-links">
+    <a class="nav-link" href="#features">Features</a>
+    <a class="nav-link" href="privacy.html">Privacy</a>
+    <a class="nav-link" href="mailto:felixwang9990@gmail.com">Support</a>
+  </div>
+</nav>
+<section class="hero">
+  <div class="hero-badge">Available on iOS</div>
+  <h1>Remember Every<br><span>Meaningful Moment</span></h1>
+  <p>Track gifts, occasions, and relationships. Never forget what matters most to the people you care about.</p>
+  <a class="hero-btn" href="#">
+    <span style="font-size:24px;">🍎</span>
+    <div>
+      <div>Download on the App Store</div>
+      <div style="font-size:11px;opacity:0.55;font-weight:400;">Coming Soon</div>
+    </div>
+  </a>
+  <div class="hero-coming">Free to download · Pro features available</div>
+  <div class="hero-mockup">
+    <div class="phone-frame">
+      <div class="phone-screen">
+        <div class="phone-notch"></div>
+        <div class="phone-content">
+          <div class="phone-title">Today</div>
+          <div class="phone-card">
+            <div class="phone-card-name">Anna · Birthday</div>
+            <div class="phone-card-bottom"><div class="phone-card-date">🎂 22 May</div><div class="phone-card-days">41d</div></div>
+          </div>
+          <div class="phone-card">
+            <div class="phone-card-name">Zhang · Anniversary</div>
+            <div class="phone-card-bottom"><div class="phone-card-date">🎉 1 Oct</div><div class="phone-card-days">57d</div></div>
+          </div>
+          <div class="phone-card">
+            <div class="phone-card-name">Mom · Mother's Day</div>
+            <div class="phone-card-bottom"><div class="phone-card-date">💝 11 May</div><div class="phone-card-days">30d</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="features" id="features">
+  <div class="section-label">Features</div>
+  <h2>Everything you need</h2>
+  <p class="features-sub">Built for meaningful relationships</p>
+  <div class="features-grid">
+    <div class="feature-card"><div class="feature-icon" style="background:#fdf0ea;">🎁</div><h3>Gift Tracking</h3><p>Record gifts sent and received with photos and notes. Never forget to return a favor.</p></div>
+    <div class="feature-card"><div class="feature-icon" style="background:#eafaf0;">📅</div><h3>Smart Occasions</h3><p>Full lunar and solar calendar support. Sync upcoming occasions to Apple Calendar automatically.</p></div>
+    <div class="feature-card"><div class="feature-icon" style="background:#f0f4fd;">👥</div><h3>Rich Contacts</h3><p>Build detailed profiles with preferences, notes, bio, and complete relationship history.</p></div>
+    <div class="feature-card"><div class="feature-icon" style="background:#fdf0f4;">💰</div><h3>Finance Tracker</h3><p>Track daily income and expenses by category. Visualize trends with beautiful charts.</p></div>
+    <div class="feature-card"><div class="feature-icon" style="background:#eafaf0;">🤝</div><h3>Loan Records</h3><p>Record money lent and borrowed with due dates. Never lose track of who owes what.</p></div>
+    <div class="feature-card"><div class="feature-icon" style="background:#fdf0ea;">☁️</div><h3>iCloud Sync</h3><p>Your data syncs automatically across all your Apple devices. Switch phones without worry.</p></div>
+  </div>
+</section>
+<div class="cta-section">
+  <div class="cta-box">
+    <h2>Start remembering today</h2>
+    <p>Never miss an important moment again</p>
+    <a class="cta-btn" href="#">🍎 Download — Coming Soon</a>
+  </div>
+</div>
+<footer class="footer">
+  <div class="footer-links">
+    <a class="footer-link" href="privacy.html">Privacy Policy</a>
+    <a class="footer-link" href="mailto:felixwang9990@gmail.com">Support</a>
+    <a class="footer-link" href="mailto:felixwang9990@gmail.com">Contact</a>
+  </div>
+  <div class="footer-copy">© 2026 Felix Studio · Mowang App</div>
+</footer>
+</body>
+</html>
