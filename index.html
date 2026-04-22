@@ -7,59 +7,124 @@
 <meta name="description" content="Track gifts, occasions, and relationships. Never forget what matters most to the people you care about.">
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: #fdf8f4; color: #1c1009; line-height: 1.6; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #fdf8f4; color: #1c1009; line-height: 1.6; }
+
+/* ─────────── Nav ─────────── */
 .nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 48px; background: rgba(253,248,244,0.92); backdrop-filter: blur(20px); border-bottom: 1px solid #f0e8e0; position: sticky; top: 0; z-index: 100; }
 .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.nav-logo-icon { width: 36px; height: 36px; border-radius: 9px; background: linear-gradient(135deg, #c9614a, #e8845a); display: flex; align-items: center; justify-content: center; color: white; font-size: 16px; font-weight: 700; }
+.nav-logo-svg { width: 36px; height: 36px; display: block; }
 .nav-logo-text { font-size: 18px; font-weight: 700; color: #1c1009; }
 .nav-links { display: flex; gap: 28px; }
-.nav-link { font-size: 14px; color: #6a5a52; text-decoration: none; }
+.nav-link { font-size: 14px; color: #6a5a52; text-decoration: none; transition: color .18s; }
 .nav-link:hover { color: #c9614a; }
-.hero { text-align: center; padding: 88px 24px 64px; max-width: 640px; margin: 0 auto; }
-.hero-badge { display: inline-block; background: #fdf0ea; color: #c9614a; font-size: 12px; font-weight: 600; padding: 5px 16px; border-radius: 20px; margin-bottom: 24px; }
-.hero h1 { font-size: 52px; font-weight: 700; color: #1c1009; line-height: 1.12; letter-spacing: -1.5px; margin-bottom: 18px; }
+
+/* ─────────── Hero (two-column) ─────────── */
+.hero { max-width: 1120px; margin: 0 auto; padding: 88px 48px 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+.hero-text { max-width: 500px; }
+.hero-badge { display: inline-block; background: #fdf0ea; color: #c9614a; font-size: 12px; font-weight: 600; padding: 5px 16px; border-radius: 20px; margin-bottom: 24px; letter-spacing: .3px; }
+.hero h1 { font-size: 54px; font-weight: 700; color: #1c1009; line-height: 1.1; letter-spacing: -1.6px; margin-bottom: 20px; }
 .hero h1 span { color: #c9614a; }
-.hero p { font-size: 18px; color: #6a5a52; line-height: 1.65; margin-bottom: 36px; }
-.hero-btn { display: inline-flex; align-items: center; gap: 12px; background: #1c1009; color: white; font-size: 15px; font-weight: 600; padding: 15px 30px; border-radius: 16px; text-decoration: none; box-shadow: 0 4px 20px rgba(0,0,0,0.2); margin-bottom: 12px; }
+.hero p { font-size: 18px; color: #6a5a52; line-height: 1.65; margin-bottom: 34px; }
+.hero-btn { display: inline-flex; align-items: center; gap: 12px; background: #1c1009; color: white; font-size: 15px; font-weight: 600; padding: 15px 28px; border-radius: 16px; text-decoration: none; box-shadow: 0 6px 24px rgba(0,0,0,0.22); margin-bottom: 12px; transition: transform .18s, box-shadow .18s; }
+.hero-btn:hover { transform: translateY(-1px); box-shadow: 0 10px 28px rgba(0,0,0,0.25); }
 .hero-coming { font-size: 13px; color: #b09a8a; }
-.hero-mockup { margin: 56px auto 0; max-width: 340px; background: linear-gradient(145deg, #fdf0ea, #f5e4d8); border-radius: 28px; padding: 36px 28px 28px; box-shadow: 0 24px 64px rgba(201,97,74,0.15); }
-.phone-frame { background: #1a0e0a; border-radius: 32px; padding: 8px; max-width: 200px; margin: 0 auto; }
-.phone-screen { background: #fdf8f4; border-radius: 26px; overflow: hidden; padding: 0 0 12px; }
-.phone-notch { width: 70px; height: 18px; background: #1a0e0a; border-radius: 0 0 10px 10px; margin: 0 auto 10px; }
-.phone-content { padding: 0 10px; }
-.phone-title { font-size: 18px; font-weight: 700; color: #1c1009; margin-bottom: 8px; }
-.phone-card { background: white; border-radius: 10px; padding: 9px 11px; margin-bottom: 6px; border-left: 3px solid #4caf7d; }
-.phone-card-name { font-size: 9px; font-weight: 600; color: #1c1009; }
-.phone-card-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
-.phone-card-date { font-size: 8px; color: #b09a8a; }
-.phone-card-days { font-size: 15px; font-weight: 700; color: #4caf7d; }
-.features { padding: 80px 24px; max-width: 960px; margin: 0 auto; }
-.section-label { font-size: 12px; font-weight: 600; color: #c9614a; letter-spacing: 1px; text-transform: uppercase; text-align: center; margin-bottom: 12px; }
-.features h2 { font-size: 36px; font-weight: 700; text-align: center; margin-bottom: 10px; }
-.features-sub { text-align: center; color: #6a5a52; font-size: 17px; margin-bottom: 48px; }
-.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.feature-card { background: white; border-radius: 18px; padding: 28px 24px; border: 0.5px solid #f0e8e0; }
-.feature-icon { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 14px; }
-.feature-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+
+/* ─────────── Phone mockup ─────────── */
+.phone-wrap { display: flex; justify-content: center; }
+.phone-frame { width: 280px; height: 572px; background: #1a0e0a; border-radius: 44px; padding: 10px; box-shadow: 0 30px 70px rgba(201,97,74,0.22), 0 12px 28px rgba(28,16,9,0.18); position: relative; }
+.phone-screen { width: 100%; height: 100%; background: #fdf8f4; border-radius: 36px; overflow: hidden; display: flex; flex-direction: column; position: relative; }
+.phone-notch { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 90px; height: 22px; background: #1a0e0a; border-radius: 0 0 14px 14px; z-index: 2; }
+.phone-status { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px 4px; font-size: 11px; font-weight: 600; color: #1c1009; }
+.phone-status-right { display: flex; gap: 4px; }
+.phone-content { flex: 1; overflow: hidden; padding: 12px 14px 0; }
+.ph-title { font-size: 24px; font-weight: 700; color: #1c1009; }
+.ph-subtitle { font-size: 10px; color: #3a2a1e; font-weight: 600; margin-top: 4px; }
+.ph-subtitle-lunar { font-size: 9px; color: #b09a8a; margin-top: 1px; }
+.ph-section-label { font-size: 9px; font-weight: 600; color: #b09a8a; margin: 14px 0 8px; letter-spacing: .3px; }
+.ph-card { background: white; border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; border-left: 3px solid #4caf7d; box-shadow: 0 2px 6px rgba(28,16,9,0.04); }
+.ph-card-top { display: flex; align-items: center; gap: 5px; margin-bottom: 6px; }
+.ph-card-dot { width: 6px; height: 6px; border-radius: 50%; background: #4caf7d; }
+.ph-card-title { font-size: 11px; font-weight: 600; color: #1c1009; }
+.ph-card-bottom { display: flex; justify-content: space-between; align-items: flex-end; }
+.ph-card-date { font-size: 9px; color: #b09a8a; }
+.ph-card-days { font-weight: 700; color: #4caf7d; font-size: 22px; line-height: 1; letter-spacing: -0.5px; }
+.ph-card-days-unit { font-size: 10px; font-weight: 600; margin-left: 1px; }
+.ph-row { display: flex; align-items: center; gap: 10px; padding: 9px 10px; background: white; border-radius: 10px; margin-bottom: 6px; box-shadow: 0 2px 6px rgba(28,16,9,0.04); }
+.ph-avatar { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: white; }
+.ph-row-name { flex: 1; font-size: 11px; font-weight: 600; color: #1c1009; }
+.ph-row-sub { font-size: 9px; color: #b09a8a; }
+.ph-row-amount { font-size: 12px; font-weight: 700; }
+.ph-amount-neg { color: #c9614a; }
+.ph-amount-pos { color: #4caf7d; }
+.ph-tabbar { display: flex; justify-content: space-around; padding: 8px 6px 12px; border-top: 0.5px solid #f0e8e0; background: rgba(253,248,244,0.96); backdrop-filter: blur(6px); }
+.ph-tab { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 8px; color: #b09a8a; }
+.ph-tab-icon { font-size: 15px; }
+.ph-tab.active { color: #c9614a; }
+
+/* ─────────── Features ─────────── */
+.features { padding: 80px 24px; max-width: 1120px; margin: 0 auto; }
+.section-label { font-size: 12px; font-weight: 600; color: #c9614a; letter-spacing: 1.4px; text-transform: uppercase; text-align: center; margin-bottom: 12px; }
+.features h2 { font-size: 38px; font-weight: 700; text-align: center; margin-bottom: 10px; letter-spacing: -0.8px; }
+.features-sub { text-align: center; color: #6a5a52; font-size: 17px; margin-bottom: 52px; }
+.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.feature-card { background: white; border-radius: 20px; padding: 30px 26px; border: 0.5px solid #f0e8e0; transition: transform .18s, box-shadow .18s; }
+.feature-card:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(28,16,9,0.06); }
+.feature-icon { width: 52px; height: 52px; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 26px; margin-bottom: 16px; }
+.feature-card h3 { font-size: 17px; font-weight: 600; margin-bottom: 8px; color: #1c1009; }
 .feature-card p { font-size: 14px; color: #6a5a52; line-height: 1.6; }
-.cta-section { padding: 0 24px 80px; max-width: 960px; margin: 0 auto; }
-.cta-box { text-align: center; padding: 64px 24px; background: linear-gradient(135deg, #c9614a, #e8845a); border-radius: 28px; }
-.cta-box h2 { font-size: 32px; font-weight: 700; color: white; margin-bottom: 10px; }
-.cta-box p { color: rgba(255,255,255,0.82); font-size: 17px; margin-bottom: 28px; }
-.cta-btn { display: inline-flex; align-items: center; gap: 10px; background: white; color: #c9614a; font-size: 15px; font-weight: 700; padding: 14px 28px; border-radius: 14px; text-decoration: none; }
+
+/* ─────────── CTA ─────────── */
+.cta-section { padding: 0 24px 80px; max-width: 1120px; margin: 0 auto; }
+.cta-box { text-align: center; padding: 68px 24px; background: linear-gradient(135deg, #c9614a, #e8845a); border-radius: 30px; box-shadow: 0 16px 40px rgba(201,97,74,0.22); }
+.cta-box h2 { font-size: 34px; font-weight: 700; color: white; margin-bottom: 10px; letter-spacing: -0.6px; }
+.cta-box p { color: rgba(255,255,255,0.85); font-size: 17px; margin-bottom: 30px; }
+.cta-btn { display: inline-flex; align-items: center; gap: 10px; background: white; color: #c9614a; font-size: 15px; font-weight: 700; padding: 15px 30px; border-radius: 14px; text-decoration: none; }
+
+/* ─────────── Footer ─────────── */
 .footer { border-top: 1px solid #f0e8e0; padding: 32px 24px; text-align: center; }
-.footer-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 12px; }
+.footer-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 12px; flex-wrap: wrap; }
 .footer-link { font-size: 14px; color: #b09a8a; text-decoration: none; }
 .footer-link:hover { color: #c9614a; }
 .footer-copy { font-size: 13px; color: #c0b0a8; }
-@media (max-width: 768px) { .nav { padding: 16px 20px; } .hero h1 { font-size: 36px; } .features-grid { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 480px) { .features-grid { grid-template-columns: 1fr; } .hero h1 { font-size: 30px; } }
+
+/* ─────────── Responsive ─────────── */
+@media (max-width: 960px) {
+  .hero { grid-template-columns: 1fr; gap: 48px; text-align: center; padding: 64px 24px 64px; }
+  .hero-text { max-width: 560px; margin: 0 auto; }
+  .features-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .nav { padding: 16px 20px; }
+  .hero h1 { font-size: 40px; }
+}
+@media (max-width: 520px) {
+  .hero h1 { font-size: 32px; }
+  .hero p { font-size: 16px; }
+  .features-grid { grid-template-columns: 1fr; }
+  .features h2 { font-size: 28px; }
+  .cta-box h2 { font-size: 26px; }
+  .phone-frame { width: 252px; height: 514px; }
+}
 </style>
 </head>
 <body>
 <nav class="nav">
   <a class="nav-logo" href="index.html">
-    <div class="nav-logo-icon">莫</div>
+    <svg class="nav-logo-svg" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#fdf4ee"/>
+          <stop offset="100%" style="stop-color:#f5e4d4"/>
+        </linearGradient>
+        <linearGradient id="mg" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#c9614a"/>
+          <stop offset="100%" style="stop-color:#e8845a"/>
+        </linearGradient>
+      </defs>
+      <rect width="140" height="140" fill="url(#bg)" rx="28"/>
+      <path d="M28 104 L28 40 L70 74 L112 40 L112 104" fill="none" stroke="url(#mg)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M70 116 C70 116 61 108 61 102 C61 98 64 95.5 67.5 97 C68.8 97.6 70 99.2 70 99.2 C70 99.2 71.2 97.6 72.5 97 C76 95.5 79 98 79 102 C79 108 70 116 70 116Z" fill="#c9614a" opacity="0.9"/>
+    </svg>
     <div class="nav-logo-text">Mowang</div>
   </a>
   <div class="nav-links">
@@ -68,54 +133,136 @@ body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: #
     <a class="nav-link" href="mailto:felixwang9990@gmail.com">Support</a>
   </div>
 </nav>
+
 <section class="hero">
-  <div class="hero-badge">Available on iOS</div>
-  <h1>Remember Every<br><span>Meaningful Moment</span></h1>
-  <p>Track gifts, occasions, and relationships. Never forget what matters most to the people you care about.</p>
-  <a class="hero-btn" href="#">
-    <span style="font-size:24px;">🍎</span>
-    <div>
-      <div>Download on the App Store</div>
-      <div style="font-size:11px;opacity:0.55;font-weight:400;">Coming Soon</div>
-    </div>
-  </a>
-  <div class="hero-coming">Free to download · Pro features available</div>
-  <div class="hero-mockup">
+  <!-- Left: text -->
+  <div class="hero-text">
+    <div class="hero-badge">Available on iOS</div>
+    <h1>Remember Every<br><span>Meaningful Moment</span></h1>
+    <p>Track gifts, occasions, and relationships. Never forget what matters most to the people you care about.</p>
+    <a class="hero-btn" href="#">
+      <span style="font-size:24px;">🍎</span>
+      <div>
+        <div>Download on the App Store</div>
+        <div style="font-size:11px;opacity:0.55;font-weight:400;">Coming Soon</div>
+      </div>
+    </a>
+    <div class="hero-coming">Free to download · Pro features available</div>
+  </div>
+
+  <!-- Right: phone mockup showing the Today screen -->
+  <div class="phone-wrap">
     <div class="phone-frame">
       <div class="phone-screen">
         <div class="phone-notch"></div>
+
+        <!-- Status bar -->
+        <div class="phone-status">
+          <span>9:41</span>
+          <span class="phone-status-right">
+            <span>􀢹</span><span>􀛨</span><span>􀋦</span>
+          </span>
+        </div>
+
+        <!-- Scrollable content -->
         <div class="phone-content">
-          <div class="phone-title">Today</div>
-          <div class="phone-card">
-            <div class="phone-card-name">Anna · Birthday</div>
-            <div class="phone-card-bottom"><div class="phone-card-date">🎂 22 May</div><div class="phone-card-days">41d</div></div>
+          <div class="ph-title">Today</div>
+          <div class="ph-subtitle">Tuesday, 21 April 2026</div>
+          <div class="ph-subtitle-lunar">农历三月初四</div>
+
+          <div class="ph-section-label">UPCOMING</div>
+          <div class="ph-card">
+            <div class="ph-card-top">
+              <div class="ph-card-dot"></div>
+              <div class="ph-card-title">Anna · Birthday</div>
+            </div>
+            <div class="ph-card-bottom">
+              <div class="ph-card-date">🎂 22 May</div>
+              <div><span class="ph-card-days">21</span><span class="ph-card-days ph-card-days-unit">d</span></div>
+            </div>
           </div>
-          <div class="phone-card">
-            <div class="phone-card-name">Zhang · Anniversary</div>
-            <div class="phone-card-bottom"><div class="phone-card-date">🎉 1 Oct</div><div class="phone-card-days">57d</div></div>
+          <div class="ph-card">
+            <div class="ph-card-top">
+              <div class="ph-card-dot"></div>
+              <div class="ph-card-title">Zhang · Anniversary</div>
+            </div>
+            <div class="ph-card-bottom">
+              <div class="ph-card-date">🎉 30 Apr</div>
+              <div><span class="ph-card-days">9</span><span class="ph-card-days ph-card-days-unit">d</span></div>
+            </div>
           </div>
-          <div class="phone-card">
-            <div class="phone-card-name">Mom · Mother's Day</div>
-            <div class="phone-card-bottom"><div class="phone-card-date">💝 11 May</div><div class="phone-card-days">30d</div></div>
+
+          <div class="ph-section-label">RECENT ACTIVITY</div>
+          <div class="ph-row">
+            <div class="ph-avatar" style="background:#c9614a;">A</div>
+            <div>
+              <div class="ph-row-name">Anna</div>
+              <div class="ph-row-sub">Flowers · Apr 18</div>
+            </div>
+            <div style="flex:1;"></div>
+            <div class="ph-row-amount ph-amount-neg">-¥280</div>
           </div>
+          <div class="ph-row">
+            <div class="ph-avatar" style="background:#4caf7d;">M</div>
+            <div>
+              <div class="ph-row-name">Mom</div>
+              <div class="ph-row-sub">Dinner · Apr 15</div>
+            </div>
+            <div style="flex:1;"></div>
+            <div class="ph-row-amount ph-amount-pos">+¥100</div>
+          </div>
+        </div>
+
+        <!-- Tab bar -->
+        <div class="ph-tabbar">
+          <div class="ph-tab active"><div class="ph-tab-icon">☀</div>Recent</div>
+          <div class="ph-tab"><div class="ph-tab-icon">📊</div>Finance</div>
+          <div class="ph-tab"><div class="ph-tab-icon">👥</div>Contacts</div>
+          <div class="ph-tab"><div class="ph-tab-icon">👤</div>Profile</div>
         </div>
       </div>
     </div>
   </div>
 </section>
+
 <section class="features" id="features">
   <div class="section-label">Features</div>
   <h2>Everything you need</h2>
   <p class="features-sub">Built for meaningful relationships</p>
   <div class="features-grid">
-    <div class="feature-card"><div class="feature-icon" style="background:#fdf0ea;">🎁</div><h3>Gift Tracking</h3><p>Record gifts sent and received with photos and notes. Never forget to return a favor.</p></div>
-    <div class="feature-card"><div class="feature-icon" style="background:#eafaf0;">📅</div><h3>Smart Occasions</h3><p>Full lunar and solar calendar support. Sync upcoming occasions to Apple Calendar automatically.</p></div>
-    <div class="feature-card"><div class="feature-icon" style="background:#f0f4fd;">👥</div><h3>Rich Contacts</h3><p>Build detailed profiles with preferences, notes, bio, and complete relationship history.</p></div>
-    <div class="feature-card"><div class="feature-icon" style="background:#fdf0f4;">💰</div><h3>Finance Tracker</h3><p>Track daily income and expenses by category. Visualize trends with beautiful charts.</p></div>
-    <div class="feature-card"><div class="feature-icon" style="background:#eafaf0;">🤝</div><h3>Loan Records</h3><p>Record money lent and borrowed with due dates. Never lose track of who owes what.</p></div>
-    <div class="feature-card"><div class="feature-icon" style="background:#fdf0ea;">☁️</div><h3>iCloud Sync</h3><p>Your data syncs automatically across all your Apple devices. Switch phones without worry.</p></div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:#fdf0ea;">🎁</div>
+      <h3>Gift Tracking</h3>
+      <p>Record gifts sent and received with photos. Track return gifts and never forget a favor.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:#eafaf0;">📅</div>
+      <h3>Smart Occasions</h3>
+      <p>Lunar &amp; solar calendar support. Auto-sync to Apple Calendar with day-before reminders.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:#f0f4fd;">👥</div>
+      <h3>Rich Contacts</h3>
+      <p>Record zodiac, MBTI, story, preferences and complete relationship history.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:#fdf0f4;">💰</div>
+      <h3>Finance Tracker</h3>
+      <p>Track daily income and expenses by category with beautiful charts and trends.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:#eafaf0;">🤝</div>
+      <h3>Loan Records</h3>
+      <p>Record money lent and borrowed with due dates. Mark as settled when done.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:#fdf0ea;">☁️</div>
+      <h3>iCloud Sync</h3>
+      <p>Your data syncs automatically across all your Apple devices. Switch phones worry-free.</p>
+    </div>
   </div>
 </section>
+
 <div class="cta-section">
   <div class="cta-box">
     <h2>Start remembering today</h2>
@@ -123,6 +270,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: #
     <a class="cta-btn" href="#">🍎 Download — Coming Soon</a>
   </div>
 </div>
+
 <footer class="footer">
   <div class="footer-links">
     <a class="footer-link" href="privacy.html">Privacy Policy</a>
